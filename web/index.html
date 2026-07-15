@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Agent Swarm - Research System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Agent Swarm Research System</h1>
+            <p class="subtitle">Multi-agent AI research & report generation</p>
+        </header>
+
+        <main>
+            <!-- Input Section -->
+            <div class="card input-section">
+                <h2>Start Research</h2>
+                <div class="form-group">
+                    <label for="topic">Research Topic:</label>
+                    <input type="text" id="topic" placeholder="e.g., AI trends in 2025" value="">
+                </div>
+                <div class="form-group">
+                    <label for="provider">LLM Provider:</label>
+                    <select id="provider">
+                        <option value="openai">OpenAI GPT-4o</option>
+                        <option value="anthropic">Anthropic Claude</option>
+                    </select>
+                    <div id="providerWarning" class="provider-warning" style="display:none;">
+                        ⚠️ Anthropic API key not configured — add <code>ANTHROPIC_API_KEY</code> to your <code>.env</code> file.
+                    </div>
+                </div>
+                <button id="startBtn" class="btn btn-primary">Start Research</button>
+                <div id="error" class="error-message"></div>
+            </div>
+
+            <!-- Pipeline Visualization Section -->
+            <div class="card pipeline-section" id="pipelineSection" style="display: none;">
+                <h2>Research Pipeline</h2>
+                <div class="pipeline">
+                    <div class="stage" id="stage-research">
+                        <div class="stage-icon">🔍</div>
+                        <div class="stage-name">Researcher</div>
+                        <div class="stage-status">Gathering data...</div>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="stage" id="stage-analysis">
+                        <div class="stage-icon">📊</div>
+                        <div class="stage-name">Analyst</div>
+                        <div class="stage-status">Analyzing...</div>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="stage" id="stage-writing">
+                        <div class="stage-icon">✍️</div>
+                        <div class="stage-name">Writer</div>
+                        <div class="stage-status">Writing report...</div>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+                <div class="progress-text" id="progressText">0%</div>
+                <div id="statusText" class="status-text">Initializing...</div>
+            </div>
+
+            <!-- Report Section -->
+            <div class="card report-section" id="reportSection" style="display: none;">
+                <div class="report-header">
+                    <h2>Research Report</h2>
+                    <div class="report-actions">
+                        <button id="downloadBtn" class="btn btn-secondary">⬇️ Download MD</button>
+                        <button id="copyBtn" class="btn btn-secondary">📋 Copy</button>
+                    </div>
+                </div>
+                <div class="report-content" id="reportContent"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by Go Agent Swarm | Research, Analyze, Report</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
